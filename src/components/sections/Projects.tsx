@@ -28,10 +28,10 @@ export function Projects() {
           <motion.article
             key={p.name}
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.35 }}
-            className="mx-auto grid max-w-5xl items-center gap-8 rounded-2xl border border-brand-a/50 bg-bg p-6 md:grid-cols-[300px_1fr] md:p-10"
+            className="mx-auto grid max-w-5xl items-center gap-8 rounded-2xl border border-brand-a/50 bg-bg p-6 md:grid-cols-[300px_1fr] md:p-10 *:min-w-0"
           >
             <div className="grid aspect-square place-items-center overflow-hidden rounded-2xl bg-linear-to-br from-brand-a/40 to-brand-b/40">
-              {p.image ? <img src={p.image} alt={p.name} className="size-full object-cover" /> : <Smartphone size={96} className="opacity-80" />}
+              {p.image ? <img src={p.image} alt={p.name} className="size-full object-contain p-6" /> : <Smartphone size={96} className="opacity-80" />}
             </div>
 
             <div>

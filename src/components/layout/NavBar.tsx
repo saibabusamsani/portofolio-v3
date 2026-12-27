@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { navItems, profile } from "../../data/profile";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { SocialIcon } from "../ui/Icons";
@@ -17,6 +17,16 @@ export function NavBar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close the menu first, then scroll: scrolling while it collapses gets cancelled on mobile.
+  const goTo = (href: string) => (e: MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    window.setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      window.history.pushState(null, "", href);
+    }, 350);
+  };
 
   return (
     <motion.header
@@ -58,9 +68,9 @@ export function NavBar() {
       <AnimatePresence>
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden md:hidden">
-            <ul className="flex flex-col gap-4 px-5 py-5">
+            <ul className="flex max-h-[70vh] flex-col gap-4 overflow-y-auto px-5 py-5">
               {[...navItems, { label: "Let’s Connect", href: "#connect" }].map((n) => (
-                <li key={n.href}><a href={n.href} onClick={() => setOpen(false)} className="text-lg">{n.label}</a></li>
+                <li key={n.href}><a href={n.href} onClick={goTo(n.href)} className="text-lg">{n.label}</a></li>
               ))}
             </ul>
           </motion.div>

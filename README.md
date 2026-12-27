@@ -5,7 +5,6 @@ React 19 + TypeScript + Tailwind CSS v4 + Framer Motion, built with Vite.
 ## Run
 ```bash
 npm install
-cp .env.example .env   # add your EmailJS keys
 npm run dev
 npm run build          # type-check + production build
 ```
@@ -24,4 +23,8 @@ npm run build          # type-check + production build
 - Project screenshots: put in `public/projects/` and set `image: "/projects/x.png"` in `projects.ts`.
 
 ## Contact form
-Create `.env` from `.env.example`. Variables are read from `import.meta.env`. Rotate any keys that were committed earlier.
+Messages go to the email in `src/data/profile.ts` through [FormSubmit](https://formsubmit.co). No keys or `.env` needed.
+**One-time step:** after deploying, send a test message, then click the activation link FormSubmit emails you.
+
+## Project logos
+Replace `reach.png`, `loan.png` and `healthcare.png` in `public/projects/` (square PNGs, about 512×512).
